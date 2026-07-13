@@ -10,6 +10,8 @@ class ScreenScaler {
   static late double _paddingScale;
   static late double _marginScale;
   static late double _fontScale;
+  static late double fullWidth;
+  static late double fullHeight;
 
   static void init(BuildContext context, BoxConstraints constraints) {
     var deviceType = getDeviceType(context);
@@ -29,6 +31,8 @@ class ScreenScaler {
     _paddingScale = constraints.maxWidth / designWidth;
     _marginScale = constraints.maxWidth / designWidth;
     _fontScale = min(_widthScale, _heightScale);
+    fullWidth = MediaQuery.sizeOf(context).width;
+    fullHeight = MediaQuery.sizeOf(context).height;
   }
 
   static double scaleHeight(double h) => h * _heightScale;
