@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:project_structure/core/api%20base/api_helper/api_interceptor.dart';
 
 import '../api method/api_method.dart';
+import 'api_logger.dart';
 
 final getIt = GetIt.instance;
 
@@ -20,14 +21,8 @@ class ApiHelper {
           },
         ),
       ) {
-    dio.interceptors.add(
-      PrettyDioLogger(
-        enabled: true,
-        requestBody: true,
-        error: true,
-        responseBody: false,
-      ),
-    );
+    dio.interceptors.add(AuthInterceptor());
+    dio.interceptors.add(ApiLogger());
   }
 
   static void setup() {

@@ -2,6 +2,14 @@
 
 A new Flutter project.
 
+## API request logs
+
+API requests are logged to the console in debug builds with ANSI colors, request
+and response details, status codes, elapsed time, and error stack traces. Common
+credential fields (authorization, cookies, tokens, passwords, secrets, and API
+keys) are redacted in headers, payloads, and URL credentials/query parameters.
+Large payloads are truncated to keep the console readable.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.

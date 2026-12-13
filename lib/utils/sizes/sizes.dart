@@ -22,6 +22,7 @@ class _Height {
   Widget get h24 => SizedBox(height: ScreenScaler.scaleHeight(24));
   Widget get h32 => SizedBox(height: ScreenScaler.scaleHeight(32));
   Widget get h40 => SizedBox(height: ScreenScaler.scaleHeight(40));
+  double get fullHeight => ScreenScaler.fullHeight;
   Widget addHeight(double h) => SizedBox(height: ScreenScaler.scaleHeight(h));
 }
 
@@ -35,6 +36,7 @@ class _Width {
   Widget get w24 => SizedBox(width: ScreenScaler.scaleWidth(24));
   Widget get w32 => SizedBox(width: ScreenScaler.scaleWidth(32));
   Widget get w40 => SizedBox(width: ScreenScaler.scaleWidth(40));
+  double get fullWidth => ScreenScaler.fullWidth;
   Widget addWidth(double w) => SizedBox(height: ScreenScaler.scaleWidth(w));
 }
 
@@ -67,7 +69,7 @@ class _Padding {
     vertical: ScreenScaler.scalePadding(16),
   );
 
-  EdgeInsets psym({double h = 0, double v = 0}) => EdgeInsets.symmetric(
+  EdgeInsets pSym({double h = 0, double v = 0}) => EdgeInsets.symmetric(
     horizontal: ScreenScaler.scalePadding(h),
     vertical: ScreenScaler.scalePadding(v),
   );
@@ -124,7 +126,7 @@ class _Margin {
   EdgeInsets v(double value) =>
       EdgeInsets.symmetric(vertical: ScreenScaler.scaleMargin(value));
 
-  EdgeInsets msym({double h = 0, double v = 0}) => EdgeInsets.symmetric(
+  EdgeInsets mSym({double h = 0, double v = 0}) => EdgeInsets.symmetric(
     horizontal: ScreenScaler.scaleMargin(h),
     vertical: ScreenScaler.scaleMargin(v),
   );

@@ -1,6 +1,9 @@
+import 'package:dio/dio.dart';
+
 import '../api method/api_method.dart';
 import '../api_helper/api_helper.dart';
 import '../api_helper/api_exception.dart';
+import '../api_helper/api_logger.dart';
 
 final apiMethod = getIt<ApiMethod>();
 
@@ -16,11 +19,14 @@ class ApiCall {
     required Function(T) onSuccess,
     Function(AppException)? onError,
     required Function(bool) isLoading,
+    bool requiresAuth = true,
   }) async {
     isLoading(true);
 
     try {
       late final T result;
+
+      final Options options = Options(extra: {'requiresAuth': requiresAuth});
 
       switch (method) {
         case ApiMethodType.get:
@@ -28,6 +34,7 @@ class ApiCall {
             path: path,
             queryParams: queryParams,
             fromJson: fromJson,
+            options: options,
           );
           break;
         case ApiMethodType.post:
@@ -36,6 +43,7 @@ class ApiCall {
             inputBody: data,
             queryParams: queryParams,
             fromJson: fromJson,
+            options: options,
           );
           break;
         case ApiMethodType.put:
@@ -44,6 +52,16 @@ class ApiCall {
             inputBody: data,
             queryParams: queryParams,
             fromJson: fromJson,
+            options: options,
+          );
+          break;
+        case ApiMethodType.patch:
+          result = await apiMethod.patch(
+            path: path,
+            inputBody: data,
+            queryParams: queryParams,
+            fromJson: fromJson,
+            options: options,
           );
           break;
         case ApiMethodType.delete:
@@ -52,6 +70,7 @@ class ApiCall {
             fromJson: fromJson,
             inputBody: data,
             queryParams: queryParams,
+            options: options,
           );
           break;
         case ApiMethodType.multipartMultifile:
@@ -67,17 +86,21 @@ class ApiCall {
             inputBody: data,
             queryParams: queryParams,
             fromJson: fromJson,
+            options: options,
           );
           break;
       }
 
       onSuccess(result);
-    } catch (e) {
+    } catch (error, stackTrace) {
+      if (error is! AppException) {
+        ApiLogger.logProcessingError(error, stackTrace);
+      }
       if (onError != null) {
-        if (e is AppException) {
-          onError(e);
+        if (error is AppException) {
+          onError(error);
         } else {
-          onError(AppException.fromObject(e));
+          onError(AppException.fromObject(error));
         }
       }
     } finally {
@@ -86,4 +109,4 @@ class ApiCall {
   }
 }
 
-enum ApiMethodType { get, post, put, delete, multipartMultifile }
+enum ApiMethodType { get, post, put, patch, delete, multipartMultifile }
